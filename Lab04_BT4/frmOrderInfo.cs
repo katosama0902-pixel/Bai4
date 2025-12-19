@@ -57,7 +57,7 @@ namespace Lab04_BT4
                 DateTime toDate = dtpToDate.Value.Date.AddDays(1).AddSeconds(-1); // Đến cuối ngày
 
                 // Query lấy danh sách hóa đơn theo khoảng thời gian giao hàng
-                var query = from inv in context.Invoice
+                var query = from inv in context.Invoices
                             where inv.DeliveryDate >= fromDate && inv.DeliveryDate <= toDate
                             select new
                             {
@@ -65,7 +65,7 @@ namespace Lab04_BT4
                                 inv.OrderDate,
                                 inv.DeliveryDate,
                                 // Tính thành tiền = SUM(Price * Quantity) của các Order thuộc Invoice này
-                                ThanhTien = context.Order
+                                ThanhTien = context.Orders
                                             .Where(o => o.InvoiceNo == inv.InvoiceNo)
                                             .Sum(o => o.Price * o.Quantity)
                             };

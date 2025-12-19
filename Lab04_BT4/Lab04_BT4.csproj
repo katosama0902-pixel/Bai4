@@ -65,11 +65,14 @@
       <DependentUpon>frmOrderInfo.cs</DependentUpon>
     </Compile>
     <Compile Include="Models\Invoice.cs" />
+    <Compile Include="Models\ProductOrderContext.cs" />
     <Compile Include="Models\Order.cs" />
     <Compile Include="Models\Product.cs" />
-    <Compile Include="Models\ProductOrderContext.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="frmOrderInfo.resx">
+      <DependentUpon>frmOrderInfo.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>

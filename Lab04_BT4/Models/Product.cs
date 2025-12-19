@@ -12,7 +12,7 @@ namespace Lab04_BT4.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Product()
         {
-            Order = new HashSet<Order>();
+            Orders = new HashSet<Order>();
         }
 
         [StringLength(20)]
@@ -31,6 +31,6 @@ namespace Lab04_BT4.Models
         public decimal? SellPrice { get; set; }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Order> Order { get; set; }
+        public virtual ICollection<Order> Orders { get; set; }
     }
 }

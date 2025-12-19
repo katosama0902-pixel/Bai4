@@ -53,9 +53,11 @@
             this.grpThongTin.Controls.Add(this.dtpFromDate);
             this.grpThongTin.Controls.Add(this.lblThoiGian);
             this.grpThongTin.Controls.Add(this.chkXemTatCa);
-            this.grpThongTin.Location = new System.Drawing.Point(12, 12);
+            this.grpThongTin.Location = new System.Drawing.Point(16, 15);
+            this.grpThongTin.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.grpThongTin.Name = "grpThongTin";
-            this.grpThongTin.Size = new System.Drawing.Size(560, 80);
+            this.grpThongTin.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grpThongTin.Size = new System.Drawing.Size(747, 98);
             this.grpThongTin.TabIndex = 0;
             this.grpThongTin.TabStop = false;
             this.grpThongTin.Text = "Thông Tin Đơn Hàng";
@@ -63,9 +65,10 @@
             // lblDen
             // 
             this.lblDen.AutoSize = true;
-            this.lblDen.Location = new System.Drawing.Point(310, 52);
+            this.lblDen.Location = new System.Drawing.Point(413, 64);
+            this.lblDen.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblDen.Name = "lblDen";
-            this.lblDen.Size = new System.Drawing.Size(19, 13);
+            this.lblDen.Size = new System.Drawing.Size(16, 16);
             this.lblDen.TabIndex = 4;
             this.lblDen.Text = "~";
             // 
@@ -73,9 +76,10 @@
             // 
             this.dtpToDate.CustomFormat = "dd/MM/yyyy";
             this.dtpToDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpToDate.Location = new System.Drawing.Point(340, 48);
+            this.dtpToDate.Location = new System.Drawing.Point(453, 59);
+            this.dtpToDate.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dtpToDate.Name = "dtpToDate";
-            this.dtpToDate.Size = new System.Drawing.Size(120, 20);
+            this.dtpToDate.Size = new System.Drawing.Size(159, 22);
             this.dtpToDate.TabIndex = 3;
             this.dtpToDate.ValueChanged += new System.EventHandler(this.dtpToDate_ValueChanged);
             // 
@@ -83,27 +87,30 @@
             // 
             this.dtpFromDate.CustomFormat = "dd/MM/yyyy";
             this.dtpFromDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpFromDate.Location = new System.Drawing.Point(180, 48);
+            this.dtpFromDate.Location = new System.Drawing.Point(240, 59);
+            this.dtpFromDate.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dtpFromDate.Name = "dtpFromDate";
-            this.dtpFromDate.Size = new System.Drawing.Size(120, 20);
+            this.dtpFromDate.Size = new System.Drawing.Size(159, 22);
             this.dtpFromDate.TabIndex = 2;
             this.dtpFromDate.ValueChanged += new System.EventHandler(this.dtpFromDate_ValueChanged);
             // 
             // lblThoiGian
             // 
             this.lblThoiGian.AutoSize = true;
-            this.lblThoiGian.Location = new System.Drawing.Point(60, 52);
+            this.lblThoiGian.Location = new System.Drawing.Point(80, 64);
+            this.lblThoiGian.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblThoiGian.Name = "lblThoiGian";
-            this.lblThoiGian.Size = new System.Drawing.Size(107, 13);
+            this.lblThoiGian.Size = new System.Drawing.Size(133, 16);
             this.lblThoiGian.TabIndex = 1;
             this.lblThoiGian.Text = "Thời Gian Giao Hàng";
             // 
             // chkXemTatCa
             // 
             this.chkXemTatCa.AutoSize = true;
-            this.chkXemTatCa.Location = new System.Drawing.Point(63, 25);
+            this.chkXemTatCa.Location = new System.Drawing.Point(84, 31);
+            this.chkXemTatCa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.chkXemTatCa.Name = "chkXemTatCa";
-            this.chkXemTatCa.Size = new System.Drawing.Size(125, 17);
+            this.chkXemTatCa.Size = new System.Drawing.Size(160, 20);
             this.chkXemTatCa.TabIndex = 0;
             this.chkXemTatCa.Text = "Xem tất cả trong tháng";
             this.chkXemTatCa.UseVisualStyleBackColor = true;
@@ -113,7 +120,7 @@
             // 
             this.dgvOrders.AllowUserToAddRows = false;
             this.dgvOrders.AllowUserToDeleteRows = false;
-            this.dgvOrders.BackgroundColor = System.Drawing.SystemColors.Window;
+            this.dgvOrders.BackgroundColor = System.Drawing.Color.Silver;
             this.dgvOrders.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvOrders.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colSTT,
@@ -121,17 +128,20 @@
             this.colNgayDatHang,
             this.colNgayGiaoHang,
             this.colThanhTien});
-            this.dgvOrders.Location = new System.Drawing.Point(12, 100);
+            this.dgvOrders.Location = new System.Drawing.Point(16, 123);
+            this.dgvOrders.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dgvOrders.MultiSelect = false;
             this.dgvOrders.Name = "dgvOrders";
             this.dgvOrders.ReadOnly = true;
+            this.dgvOrders.RowHeadersWidth = 51;
             this.dgvOrders.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvOrders.Size = new System.Drawing.Size(560, 200);
+            this.dgvOrders.Size = new System.Drawing.Size(747, 246);
             this.dgvOrders.TabIndex = 1;
             // 
             // colSTT
             // 
             this.colSTT.HeaderText = "STT";
+            this.colSTT.MinimumWidth = 6;
             this.colSTT.Name = "colSTT";
             this.colSTT.ReadOnly = true;
             this.colSTT.Width = 50;
@@ -139,13 +149,14 @@
             // colSoHD
             // 
             this.colSoHD.HeaderText = "Số HĐ";
+            this.colSoHD.MinimumWidth = 6;
             this.colSoHD.Name = "colSoHD";
             this.colSoHD.ReadOnly = true;
-            this.colSoHD.Width = 100;
             // 
             // colNgayDatHang
             // 
             this.colNgayDatHang.HeaderText = "Ngày Đặt Hàng";
+            this.colNgayDatHang.MinimumWidth = 6;
             this.colNgayDatHang.Name = "colNgayDatHang";
             this.colNgayDatHang.ReadOnly = true;
             this.colNgayDatHang.Width = 120;
@@ -153,6 +164,7 @@
             // colNgayGiaoHang
             // 
             this.colNgayGiaoHang.HeaderText = "Ngày Giao Hàng";
+            this.colNgayGiaoHang.MinimumWidth = 6;
             this.colNgayGiaoHang.Name = "colNgayGiaoHang";
             this.colNgayGiaoHang.ReadOnly = true;
             this.colNgayGiaoHang.Width = 120;
@@ -160,6 +172,7 @@
             // colThanhTien
             // 
             this.colThanhTien.HeaderText = "Thành Tiền";
+            this.colThanhTien.MinimumWidth = 6;
             this.colThanhTien.Name = "colThanhTien";
             this.colThanhTien.ReadOnly = true;
             this.colThanhTien.Width = 120;
@@ -167,32 +180,35 @@
             // lblTongCong
             // 
             this.lblTongCong.AutoSize = true;
-            this.lblTongCong.Location = new System.Drawing.Point(380, 315);
+            this.lblTongCong.Location = new System.Drawing.Point(507, 388);
+            this.lblTongCong.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTongCong.Name = "lblTongCong";
-            this.lblTongCong.Size = new System.Drawing.Size(62, 13);
+            this.lblTongCong.Size = new System.Drawing.Size(77, 16);
             this.lblTongCong.TabIndex = 2;
             this.lblTongCong.Text = "Tổng Cộng:";
             // 
             // txtTongCong
             // 
-            this.txtTongCong.Location = new System.Drawing.Point(450, 312);
+            this.txtTongCong.Location = new System.Drawing.Point(600, 384);
+            this.txtTongCong.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtTongCong.Name = "txtTongCong";
             this.txtTongCong.ReadOnly = true;
-            this.txtTongCong.Size = new System.Drawing.Size(122, 20);
+            this.txtTongCong.Size = new System.Drawing.Size(161, 22);
             this.txtTongCong.TabIndex = 3;
             this.txtTongCong.Text = "0";
             this.txtTongCong.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // frmOrderInfo
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(584, 351);
+            this.ClientSize = new System.Drawing.Size(779, 432);
             this.Controls.Add(this.txtTongCong);
             this.Controls.Add(this.lblTongCong);
             this.Controls.Add(this.dgvOrders);
             this.Controls.Add(this.grpThongTin);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.MaximizeBox = false;
             this.Name = "frmOrderInfo";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

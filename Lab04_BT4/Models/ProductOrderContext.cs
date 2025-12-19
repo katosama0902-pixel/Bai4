@@ -8,18 +8,18 @@ namespace Lab04_BT4.Models
     public partial class ProductOrderContext : DbContext
     {
         public ProductOrderContext()
-            : base("name=ProductOrderContext")
+            : base("name=ProductOrder")
         {
         }
 
-        public virtual DbSet<Invoice> Invoice { get; set; }
-        public virtual DbSet<Order> Order { get; set; }
-        public virtual DbSet<Product> Product { get; set; }
+        public virtual DbSet<Invoice> Invoices { get; set; }
+        public virtual DbSet<Order> Orders { get; set; }
+        public virtual DbSet<Product> Products { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Invoice>()
-                .HasMany(e => e.Order)
+                .HasMany(e => e.Orders)
                 .WithRequired(e => e.Invoice)
                 .WillCascadeOnDelete(false);
 
@@ -36,7 +36,7 @@ namespace Lab04_BT4.Models
                 .HasPrecision(18, 0);
 
             modelBuilder.Entity<Product>()
-                .HasMany(e => e.Order)
+                .HasMany(e => e.Orders)
                 .WithRequired(e => e.Product)
                 .WillCascadeOnDelete(false);
         }

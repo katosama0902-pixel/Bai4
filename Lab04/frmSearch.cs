@@ -1,13 +1,14 @@
-﻿using System;
+﻿using Lab04.Models;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Lab04.Models;
 
 namespace Lab04
 {
@@ -81,6 +82,12 @@ namespace Lab04
                 dgvResult.Rows[index].Cells["colHoTen"].Value = item.FullName;
                 dgvResult.Rows[index].Cells["colTenKhoa"].Value = item.Faculty != null ? item.Faculty.FacultyName : "";
                 dgvResult.Rows[index].Cells["colDiemTB"].Value = item.AverageScore;
+
+                if (string.IsNullOrEmpty(item.Ranking))
+                {
+                    item.UpdateRanking(); // Gọi hàm này nếu dữ liệu cũ chưa có xếp loại
+                }
+                dgvResult.Rows[index].Cells["colRanking"].Value = item.Ranking;
             }
 
             // Cập nhật số lượng kết quả tìm kiếm
@@ -180,5 +187,38 @@ namespace Lab04
             this.Close();
         }
         #endregion
+
+        private void btnXepLoai_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                using (var context = new StudentContextDB()) // Thay Model1 bằng tên Context của bạn
+                {
+                    // 1. Lấy toàn bộ danh sách sinh viên từ Database
+                    var listStudents = context.Students.ToList();
+
+                    foreach (var student in listStudents)
+                    {
+                        // 2. Gọi hàm tính toán Ranking dựa trên AverageScore
+                        // Hàm này bạn đã viết sẵn trong Model Student
+                        student.UpdateRanking();
+                    }
+
+                    // 3. Lưu tất cả thay đổi vào Database
+                    context.SaveChanges();
+
+                    // 4. Hiển thị lại lên DataGridView để người dùng thấy kết quả mới
+                    BindGrid(listStudents);
+
+                    MessageBox.Show("Đã cập nhật xếp loại vào Database thành công!");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi: " + ex.Message);
+            }
+        }
+
+        
     }
 }
